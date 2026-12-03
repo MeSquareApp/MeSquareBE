@@ -350,3 +350,47 @@ def test_stream_is_rate_limited(patient_client, fake_bot):
     ]
     assert statuses[:10] == [200] * 10
     assert statuses[10] == 429
+
+
+def test_rename_and_delete_conversation(patient_client, fake_bot):
+    conversation = _create_conversation(patient_client, title="Initial Title")
+    # Seed a message + citations + guardrail event so delete proves child cleanup.
+    stream_resp = _stream_message(patient_client, conversation["id"])
+    assert stream_resp.status_code == 200
+
+    blank = patient_client.patch(
+        f"{CHAT_PREFIX}/{conversation['id']}", json={"title": "   "}
+    )
+    assert blank.status_code == 422
+
+    renamed = patient_client.patch(
+        f"{CHAT_PREFIX}/{conversation['id']}", json={"title": "  Lipid Plan  "}
+    )
+    assert renamed.status_code == 200, renamed.text
+    assert renamed.json()["title"] == "Lipid Plan"
+
+    deleted = patient_client.delete(f"{CHAT_PREFIX}/{conversation['id']}")
+    assert deleted.status_code == 204
+
+    listing = patient_client.get(CHAT_PREFIX).json()
+    assert listing == []
+
+
+def test_rename_and_delete_respect_ownership(patient_client, auth):
+    conversation = _create_conversation(patient_client, title="Private Thread")
+
+    other = auth(sub="auth0|other-user", email="other@test.com")
+    resp = other.post(
+        "/users/me/create-m2-account",
+        json={
+            "first_name": "Other",
+            "last_name": "User",
+            "role": "patient",
+            "sex": "Male",
+            "dob": "1985-01-01",
+        },
+    )
+    assert resp.status_code == 201
+
+    assert other.patch(f"{CHAT_PREFIX}/{conversation['id']}", json={"title": "Hack"}).status_code == 404
+    assert other.delete(f"{CHAT_PREFIX}/{conversation['id']}").status_code == 404
