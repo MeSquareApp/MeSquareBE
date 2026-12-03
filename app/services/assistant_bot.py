@@ -19,7 +19,7 @@ STREAM_TIMEOUT_SECONDS = 120.0
 def _bot_headers() -> dict[str, str]:
     headers = {"Accept": "text/event-stream"}
     if settings.assistant_bot_api_key:
-        headers["Authorization"] = f"Bearer {settings.assistant_bot_api_key}"
+        headers["X-Internal-API-Key"] = settings.assistant_bot_api_key
     return headers
 
 

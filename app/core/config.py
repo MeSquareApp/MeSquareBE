@@ -1,4 +1,4 @@
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -15,8 +15,22 @@ class Settings(BaseSettings):
     )
     assistant_bot_api_key: str | None = Field(
         default=None,
-        validation_alias="ASSISTANT_BOT_API_KEY",
+        validation_alias=AliasChoices("ASSISTANT_BOT_API_KEY", "INTERNAL_API_KEY"),
     )
+    cors_origins: str = Field(
+        default="http://localhost:8081",
+        validation_alias="CORS_ORIGINS",
+    )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        """Parse comma-separated CORS_ORIGINS into a clean list."""
+        origins = [
+            origin.strip().rstrip("/")
+            for origin in self.cors_origins.split(",")
+            if origin.strip()
+        ]
+        return origins or ["http://localhost:8081"]
 
     model_config = SettingsConfigDict(
         env_file=".env",
