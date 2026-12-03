@@ -32,7 +32,7 @@ LAB_ANCHOR_ABBRS: dict[str, tuple[str, ...]] = {
     "ldl": ("ldl",),
     "systolic_bp": ("systolic_bp", "sbp"),
     "diastolic_bp": ("diastolic_bp", "dbp"),
-    "fasting_glucose": ("fasting_glucose", "glucose"),
+    "fasting_glucose": ("fasting_glucose", "glucose", "glu"),
     "hba1c": ("hba1c",),
 }
 
@@ -77,15 +77,18 @@ async def _latest_lab_anchors(db: AsyncSession, patient_id) -> LabAnchors | None
     """Latest measured value per recognized lab biomarker (one query)."""
     statement = (
         select(
-            RawBiomarkerLog.biomarker_abbr,
+            func.lower(RawBiomarkerLog.biomarker_abbr),
             RawBiomarkerLog.value,
             RawBiomarkerLog.measured_at,
         )
         .where(
             RawBiomarkerLog.patient_id == patient_id,
-            RawBiomarkerLog.biomarker_abbr.in_(_all_abbrs(LAB_ANCHOR_ABBRS)),
+            func.lower(RawBiomarkerLog.biomarker_abbr).in_(_all_abbrs(LAB_ANCHOR_ABBRS)),
         )
-        .order_by(RawBiomarkerLog.biomarker_abbr.asc(), RawBiomarkerLog.measured_at.desc())
+        .order_by(
+            func.lower(RawBiomarkerLog.biomarker_abbr).asc(),
+            RawBiomarkerLog.measured_at.desc(),
+        )
     )
     rows = (await db.execute(statement)).all()
     if not rows:
@@ -95,8 +98,9 @@ async def _latest_lab_anchors(db: AsyncSession, patient_id) -> LabAnchors | None
     # each abbreviation is its most recent measurement.
     latest: dict[str, tuple[float, object]] = {}
     for abbr, value, measured_at in rows:
-        if abbr not in latest:
-            latest[abbr] = (value, measured_at)
+        key = abbr.lower()
+        if key not in latest:
+            latest[key] = (value, measured_at)
 
     values: dict[str, float | None] = {field: None for field in LAB_ANCHOR_ABBRS}
     anchor_date: date | None = None
@@ -118,13 +122,13 @@ async def _wearables_summary(db: AsyncSession, patient_id) -> WearablesSummary |
     """14-day rolling averages for the recognized wearable biomarkers."""
     window_start = func.now() - timedelta(days=WEARABLE_WINDOW_DAYS)
     statement = (
-        select(RawBiomarkerLog.biomarker_abbr, func.avg(RawBiomarkerLog.value))
+        select(func.lower(RawBiomarkerLog.biomarker_abbr), func.avg(RawBiomarkerLog.value))
         .where(
             RawBiomarkerLog.patient_id == patient_id,
-            RawBiomarkerLog.biomarker_abbr.in_(_all_abbrs(WEARABLE_ABBRS)),
+            func.lower(RawBiomarkerLog.biomarker_abbr).in_(_all_abbrs(WEARABLE_ABBRS)),
             RawBiomarkerLog.measured_at >= window_start,
         )
-        .group_by(RawBiomarkerLog.biomarker_abbr)
+        .group_by(func.lower(RawBiomarkerLog.biomarker_abbr))
     )
     rows = (await db.execute(statement)).all()
     if not rows:
@@ -132,7 +136,7 @@ async def _wearables_summary(db: AsyncSession, patient_id) -> WearablesSummary |
 
     values: dict[str, float | None] = {field: None for field in WEARABLE_ABBRS}
     for abbr, average in rows:
-        field = _field_for_abbr(WEARABLE_ABBRS, abbr)
+        field = _field_for_abbr(WEARABLE_ABBRS, abbr.lower())
         if field is not None and average is not None:
             values[field] = float(average)
 
