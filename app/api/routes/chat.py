@@ -13,9 +13,9 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import StreamingResponse
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -27,6 +27,7 @@ from app.api.schemas.chat import (
     ChatRequest,
     ConversationCreate,
     ConversationResponse,
+    ConversationUpdate,
     MessagePage,
     MessageResponse,
 )
@@ -99,6 +100,41 @@ async def create_conversation(
     await db.commit()
     await db.refresh(conversation)
     return conversation
+
+
+@router.patch("/{conversation_id}", response_model=ConversationResponse)
+async def rename_conversation(
+    conversation_id: uuid.UUID,
+    payload: ConversationUpdate,
+    patient: Patient = Depends(get_current_patient),
+    db: AsyncSession = Depends(get_db),
+) -> Conversation:
+    """Rename a conversation thread owned by the authenticated user."""
+    conversation = await _get_owned_conversation(db, conversation_id, patient.user_id)
+    conversation.title = payload.title
+    await db.commit()
+    await db.refresh(conversation)
+    return conversation
+
+
+@router.delete("/{conversation_id}", status_code=204)
+async def delete_conversation(
+    conversation_id: uuid.UUID,
+    patient: Patient = Depends(get_current_patient),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Delete a conversation thread and all of its messages, citations, and guardrail events."""
+    conversation = await _get_owned_conversation(db, conversation_id, patient.user_id)
+
+    message_ids = select(Message.id).where(Message.conversation_id == conversation.id)
+    await db.execute(delete(Citation).where(Citation.message_id.in_(message_ids)))
+    await db.execute(delete(Message).where(Message.conversation_id == conversation.id))
+    await db.execute(
+        delete(GuardrailEvent).where(GuardrailEvent.conversation_id == conversation.id)
+    )
+    await db.execute(delete(Conversation).where(Conversation.id == conversation.id))
+    await db.commit()
+    return Response(status_code=204)
 
 
 @router.get("/{conversation_id}/messages", response_model=MessagePage)

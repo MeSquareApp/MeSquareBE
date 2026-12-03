@@ -4,7 +4,7 @@ import uuid
 from datetime import date, datetime
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class LabAnchors(BaseModel):
@@ -81,6 +81,20 @@ class ConversationCreate(BaseModel):
     title: Optional[str] = Field(default=None, max_length=200)
 
     model_config = ConfigDict(extra="forbid")
+
+
+class ConversationUpdate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+
+    model_config = ConfigDict(extra="forbid")
+
+    @field_validator("title")
+    @classmethod
+    def strip_non_empty_title(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("Conversation title cannot be blank.")
+        return stripped
 
 
 class ConversationResponse(BaseModel):
