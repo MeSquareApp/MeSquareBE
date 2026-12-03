@@ -17,6 +17,20 @@ class Settings(BaseSettings):
         default=None,
         validation_alias="ASSISTANT_BOT_API_KEY",
     )
+    cors_origins: str = Field(
+        default="http://localhost:8081",
+        validation_alias="CORS_ORIGINS",
+    )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        """Parse comma-separated CORS_ORIGINS into a clean list."""
+        origins = [
+            origin.strip().rstrip("/")
+            for origin in self.cors_origins.split(",")
+            if origin.strip()
+        ]
+        return origins or ["http://localhost:8081"]
 
     model_config = SettingsConfigDict(
         env_file=".env",

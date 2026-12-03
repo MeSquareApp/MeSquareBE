@@ -12,6 +12,7 @@ from app.api.routes.physician import router as physician_router # Import the phy
 from app.api.routes.users import router as users_router  # Import the user onboarding router
 from app.api.routes.lab_results_bio_extract import router as extract_biomarkers_from_lab_results
 from app.api.routes.vitals_bio_extract import router as extract_vitals_from_visit_summary
+from app.core.config import settings
 from app.core.db import engine
 from app.core.rate_limit import limiter
 
@@ -28,11 +29,11 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.add_middleware(
-CORSMiddleware,
-allow_origins=["http://localhost:8081"], # Or ["*"] for local development
-allow_credentials=True,
-allow_methods=["*"],
-allow_headers=["*"],
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Register the routers to the application
