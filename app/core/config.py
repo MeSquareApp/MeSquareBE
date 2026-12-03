@@ -1,4 +1,4 @@
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     )
     assistant_bot_api_key: str | None = Field(
         default=None,
-        validation_alias="ASSISTANT_BOT_API_KEY",
+        validation_alias=AliasChoices("ASSISTANT_BOT_API_KEY", "INTERNAL_API_KEY"),
     )
     cors_origins: str = Field(
         default="http://localhost:8081",
