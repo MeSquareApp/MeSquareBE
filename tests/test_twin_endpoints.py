@@ -141,19 +141,27 @@ def _patient_id(client) -> str:
 
 def _add_biomarker_log(patient_id: str, **fields) -> None:
     """Insert one RawBiomarkerLog directly, outside the extraction flow."""
-    from app.core.db import SessionLocal
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+    from app.core.db import engine as app_engine
 
     async def _insert():
-        async with SessionLocal() as db:
-            db.add(
-                RawBiomarkerLog(
-                    id=uuid4(),
-                    patient_id=patient_id,
-                    measured_at=datetime.now(timezone.utc),
-                    **fields,
+        # Throwaway engine bound to THIS asyncio.run() loop, so we never reuse
+        # a pooled connection that belongs to the TestClient's event loop.
+        url = app_engine.url.render_as_string(hide_password=False)
+        engine = create_async_engine(url)
+        try:
+            async with async_sessionmaker(engine, expire_on_commit=False)() as db:
+                db.add(
+                    RawBiomarkerLog(
+                        id=uuid4(),
+                        patient_id=patient_id,
+                        measured_at=datetime.now(timezone.utc),
+                        **fields,
+                    )
                 )
-            )
-            await db.commit()
+                await db.commit()
+        finally:
+            await engine.dispose()
 
     asyncio.run(_insert())
 
