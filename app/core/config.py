@@ -17,6 +17,14 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("ASSISTANT_BOT_API_KEY", "INTERNAL_API_KEY"),
     )
+    ml_engine_url: str = Field(
+        default="http://localhost:8000",
+        validation_alias="ML_ENGINE_URL",
+    )
+    ml_engine_timeout_seconds: float = Field(
+        default=15.0,
+        validation_alias="ML_ENGINE_TIMEOUT_SECONDS",
+    )
     cors_origins: str = Field(
         default="http://localhost:8081",
         validation_alias="CORS_ORIGINS",
