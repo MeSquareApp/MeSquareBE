@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Pure functions translating DB rows (patient + biomarker logs) into the ML Engine's strict input format.
+
 """Translate and sanitize our DB rows into the ML Engine's input shape.
 
 The ML Engine (`src/schemas/twin.py`, `src/components/record_ingestion.py`) is

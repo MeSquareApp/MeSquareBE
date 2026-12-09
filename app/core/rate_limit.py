@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# In-memory rate limiting for the chat endpoints, keyed per user bearer token.
+
 """In-memory rate limiting for the chat endpoints.
 
 NOTE: in-memory storage means limits are per-process only. If the API is ever

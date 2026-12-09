@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Tests for the digital twin context builder's biomarker abbreviation matching.
+
 """Tests for build_digital_twin_context abbreviation matching."""
 
 import asyncio

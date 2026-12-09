@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Package init that re-exports all SQLAlchemy models and enums in one place.
+
 from app.models.base import Base
 from app.models.associations import PatientPhysician, PhysicianClinic, AccessStatusEnum
 from app.models.chat import Citation, Conversation, GuardrailEvent, Message, SenderEnum

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# User API routes: return the current user and create the MeSquared account (with role-specific profile) during onboarding.
+
 import uuid
 from datetime import datetime, timezone
 

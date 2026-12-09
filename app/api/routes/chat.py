@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Chat API routes: conversation threads, paginated history, and SSE streaming against the assistant bot.
+
 """Chat endpoints: conversation threads, paginated history, and SSE streaming.
 
 The stream endpoint saves the user's message, builds the digital twin context

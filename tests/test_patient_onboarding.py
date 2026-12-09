@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Tests for the patient onboarding flow (PUT /patients/me/profile).
+
 """Tests for the patient onboarding flow (PUT /patients/me/profile)."""
 
 import pytest

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# HTTP client for the MeSquareAssistantBot streaming (SSE) chat API.
+
 """HTTP client for the MeSquareAssistantBot streaming (SSE) API."""
 
 import json

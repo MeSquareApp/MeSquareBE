@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Pydantic request/response schemas for the physician profile endpoints.
+
 import uuid
 from pydantic import BaseModel, ConfigDict, Field
 from typing import List, Optional

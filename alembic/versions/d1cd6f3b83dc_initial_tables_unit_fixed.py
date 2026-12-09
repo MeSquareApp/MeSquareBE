@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: initial table creation with fixed units.
+
 """Initial tables unit fixed
 
 Revision ID: d1cd6f3b83dc

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# HTTP client for the external MeSquareMLEngine service, wrapping transport failures in typed errors.
+
 """HTTP client for the MeSquareMLEngine service.
 
 The ML Engine is a *separate* running service (not something this backend spins

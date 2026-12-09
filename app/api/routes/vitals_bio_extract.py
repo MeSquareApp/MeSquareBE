@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Upload route that uses LlamaCloud to extract vitals (height, weight, blood pressure) from visit summaries and persist them as biomarker logs.
+
 import asyncio
 import logging
 import os

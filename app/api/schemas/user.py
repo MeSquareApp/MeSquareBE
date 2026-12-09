@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Pydantic schemas for reading a user and handling the onboarding (account creation) request.
+
 import uuid
 from datetime import date, datetime
 

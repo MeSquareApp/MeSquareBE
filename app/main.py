@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# FastAPI application: CORS, rate limiting, lifespan cleanup, and registration of all API routers.
+
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI

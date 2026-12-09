@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Unit tests for the ML Engine HTTP client and its configuration settings.
+
 """Unit tests for MLEngineClient and ML Engine configuration settings."""
 
 import os

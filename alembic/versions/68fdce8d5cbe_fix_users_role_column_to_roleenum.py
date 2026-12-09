@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: fix the users role column to use the RoleEnum type.
+
 """fix users role column to roleenum
 
 Revision ID: 68fdce8d5cbe

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Junction-table models for the many-to-many patient-physician (treats) and physician-clinic (works_at) relationships.
+
 import enum
 import uuid
 from datetime import datetime

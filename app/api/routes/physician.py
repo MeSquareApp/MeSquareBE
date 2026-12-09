@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Physician API routes: view/update the physician profile and list linked patients.
+
 ## Test if Physician route works when we get data in db
 from uuid import UUID
 

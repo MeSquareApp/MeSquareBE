@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Pydantic schemas for the chat endpoints, including the server-built digital twin context sent to the assistant bot.
+
 """Pydantic schemas for the chat (conversation service) endpoints."""
 
 import uuid

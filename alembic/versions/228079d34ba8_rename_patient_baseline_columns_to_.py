@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: rename patient baseline columns to metric units.
+
 """rename patient baseline columns to metric
 
 Revision ID: 228079d34ba8

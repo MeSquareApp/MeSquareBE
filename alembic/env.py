@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration environment: wires app settings and model metadata for async autogenerate migrations.
+
 import asyncio
 from logging.config import fileConfig
 

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Orchestrates a digital twin computation (read patient, translate records, call the ML engine) and persists the cached result.
+
 """Orchestrates a twin computation and persists the result.
 
 This is the heart of the pipeline (flow steps 2-5): read the patient and their

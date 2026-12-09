@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Patient API routes: profile, biomarker logs, physician linking, and the digital twin state.
+
 ## Test if Patients route works when we get data in db
 
 from typing import List
