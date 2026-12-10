@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# SQLAlchemy models for raw biomarker logs (wearable and lab time series) and the computed digital twin state.
+
 import uuid
 from datetime import datetime
 from typing import Any, Dict

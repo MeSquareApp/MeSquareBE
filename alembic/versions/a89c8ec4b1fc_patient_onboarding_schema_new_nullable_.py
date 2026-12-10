@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: new nullable attributes for the patient onboarding schema.
+
 """patient onboarding schema new nullable attributes
 
 Revision ID: a89c8ec4b1fc

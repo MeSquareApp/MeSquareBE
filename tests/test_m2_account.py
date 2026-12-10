@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Tests for account creation (POST /users/me/create-m2-account) and the current-user endpoint.
+
 """Tests for POST /users/me/create-m2-account and GET /users/me."""
 
 

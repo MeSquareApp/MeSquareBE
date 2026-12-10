@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Shared pytest fixtures: an isolated test database migrated with Alembic and faked Auth0 authentication for the API client.
+
 """Shared test fixtures.
 
 Before any application module is imported, DATABASE_URL is redirected to a

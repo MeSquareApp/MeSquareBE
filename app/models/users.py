@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# SQLAlchemy models for the core users table and the role-specific patient / physician / admin profile tables.
+
 import enum
 import uuid
 from datetime import date, datetime

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# SQLAlchemy models for chat conversations, messages, citations, and guardrail events.
+
 import enum
 import uuid
 from datetime import datetime

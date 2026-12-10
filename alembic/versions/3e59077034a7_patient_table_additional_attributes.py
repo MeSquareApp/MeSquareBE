@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: add additional attributes to the patient table.
+
 """Patient table additional attributes
 
 Revision ID: 3e59077034a7

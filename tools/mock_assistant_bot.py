@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# A tiny mock of the MeSquareAssistantBot for local testing of the chat endpoints; serves a canned SSE stream on port 8001.
+
 """A tiny mock of MeSquareAssistantBot for local testing of the chat endpoints.
 
 Run it in a second terminal next to the API:

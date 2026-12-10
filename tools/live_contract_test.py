@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Live contract test that calls the real MeSquareAssistantBot through the backend's own SSE client with a realistic chat payload (no LLM key or database needed).
+
 """Live contract test: call the real MeSquareAssistantBot through our backend's
 own SSE client (app/services/assistant_bot.py) with the exact payload shape our
 chat route builds. Uses an emergency query so no LLM key or database is needed.

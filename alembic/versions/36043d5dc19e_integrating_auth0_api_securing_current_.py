@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: integrate Auth0, secure API endpoints, and store JWT identity claims on users.
+
 """Integrating auth0 api, securing current api endpoints, and jwt validation of auth users
 
 Revision ID: 36043d5dc19e

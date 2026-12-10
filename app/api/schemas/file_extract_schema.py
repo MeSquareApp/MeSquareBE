@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Pydantic models (and their JSON schemas) that structure LLM extraction of lab biomarkers and vitals from uploaded files.
+
 from pydantic import BaseModel, Field
 from typing import Optional
 

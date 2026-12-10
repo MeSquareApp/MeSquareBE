@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Tests for application configuration helpers (CORS origin parsing, bot settings).
+
 """Tests for application configuration helpers."""
 
 from app.core.config import Settings

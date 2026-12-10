@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Pydantic schemas for the patient profile, biomarker logs, and physician linking.
+
 from datetime import date, datetime
 import uuid
 from pydantic import BaseModel, ConfigDict, Field

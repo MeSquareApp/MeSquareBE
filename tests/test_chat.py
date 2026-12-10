@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Tests for the chat endpoints: threads, history pagination, and SSE streaming with a mocked assistant bot.
+
 """Tests for the chat endpoints: threads, history pagination, and SSE streaming.
 
 The assistant bot HTTP call is replaced with canned (event, data) pairs, so

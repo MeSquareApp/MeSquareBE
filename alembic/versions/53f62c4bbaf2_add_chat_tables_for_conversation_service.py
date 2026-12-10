@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Alembic migration: add the chat tables for the conversation service.
+
 """add chat tables for conversation service
 
 Revision ID: 53f62c4bbaf2

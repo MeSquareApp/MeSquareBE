@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# SQLAlchemy model for clinics, the physical locations where physicians practice.
+
 import uuid
 from sqlalchemy import String
 from sqlalchemy.dialects.postgresql import UUID

@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Upload route that uses LlamaCloud to extract lab biomarkers from documents and persist them as biomarker logs (then recompute the twin in the background).
+
 import asyncio
 import logging
 import os

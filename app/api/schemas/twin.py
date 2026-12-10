@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Typed Pydantic schemas mirroring the ML Engine's digital twin state response (predictions, PREVENT risk, traceability).
+
 """Typed schemas for the digital twin state.
 
 These mirror the MeSquareMLEngine ``POST /v1/twin/state`` response

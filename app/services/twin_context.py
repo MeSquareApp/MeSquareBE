@@ -1,3 +1,6 @@
+# The following file was generated with the assistance of VT ARC LLM: GLM-5.3-thinking-high.
+# Builds the DigitalTwinContext (lab anchors, wearable averages, risk profile) shown to the chatbot from existing database tables.
+
 """Assemble the DigitalTwinContext shown to the chatbot from existing tables.
 
 There are no dedicated user_labs / wearable_daily / predictions_history tables
