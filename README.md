@@ -30,6 +30,35 @@ uv run fastapi dev
 
 For documentation, once app runs, go to this link: http://localhost:8000/docs
 
+## Running the tests
+
+All commands are run from the project root. The only prerequisite is that
+your PostgreSQL server (Docker) is running.
+
+See [tests/README.md](tests/README.md) for the full testing documentation:
+how the test infrastructure works, execution steps, and the expected
+output/behavior of every test.
+
+### Basic commands
+
+```bash
+uv run pytest                     # run the whole suite
+uv run pytest -v                  # verbose: one line per test
+uv run pytest -q                  # quiet: dots only
+uv run pytest tests/test_m2_account.py          # one file
+uv run pytest tests/test_m2_account.py::test_duplicate_email_conflict   # one test
+```
+
+### Selecting tests
+
+```bash
+uv run pytest -k duplicate                        # keyword match on test names
+uv run pytest -k "duplicate and not license"      # boolean expressions
+uv run pytest -k onboarding                      # matches file names too
+uv run pytest tests/test_m2_account.py tests/test_physician_onboarding.py   # multiple files
+```
+
+
 ## Auth0 API authentication
 
 The backend reads `AUTH0_DOMAIN` and `AUTH0_AUDIENCE` from `.env`. Set the domain
